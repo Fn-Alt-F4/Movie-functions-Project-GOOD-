@@ -1,0 +1,53 @@
+username = "edogg" # -This is the username thats the correct one that the user must input into the terminal.
+
+password = "dogee" # -This is the password thats the correct one that the user must input into the terminal.
+
+# -Heres the login, I'm going to try and explain every part and what they do because I need to fully understand what is doing what.
+
+while True: # -This is a while true loop, so this loops until the user gets the login correct.
+    typed_username = input("whats your username?") # -This is creating the terminal display "typed_user" then its inputing to the terminal asking what your username is.
+    typed_password = input("Whats your password?") # -This is creating the terminal display "typed_password" then its inputing to the terminal asking what your password it.
+    if typed_username == username and typed_password == password: # -Now, if the inputed username and password match the real password it lets your precede and breaks the loop.
+        print("Correct login, continue.")
+        break
+    else:
+        print("incorrect login please try again.") # -If the password was incorrect it has you go back to the start of the loop which would be inputting your user and pass to the terminal.
+
+
+# -Now we need a list of movies and the length of them in minutes. 
+# -We will use a dictionary to list the movies and the lengths of said movies
+
+movies_dictionary = {"Scarface" : 140 , "Green Mile" : 160 , "Rocky" : 130 , "Curse of the black Pearl" : 130 , "Dances with Wolves" : 240 , "Sleepy Hollow" : 160 , "Cloudy and a chance of Meatballs" : 90 ,
+                     "Space Jam" : 90 , "The Phantom Menace" : 130 , "The Temple of Doom" : 140 , "The Raiders of the Lost Arc" : 140 , "The Wolf of Wall Street" : 150 , "Shutter Island" : 160}
+
+
+def compare(movie_1 , movie_2): # -This is a function, the def means we are defining compare which is our function. Then the parameter is in the parenthasis (movie 1 and movie 2)
+    length_1 = movies_dictionary[movie_1] # -This is creating a length variable, we are taking our dicitonary along with our parameter to get the keys later.
+    length_2 = movies_dictionary[movie_2] # -Same as above
+    if length_1 > length_2: # -We are creating an if statement to compare the length of the movies we will select later.
+        return movie_1 # -We are returning movie 1 since its greater then movie 2 as you see above.
+    elif: # -This is our secondary if statement if we need another one, we dont use if, we use elif.
+        length_2 > length_1 # -This is comparing lengths again and in this length 2 is longer then 1. 
+        return movie_2 # -We are returning movie 2 since its longer then movie 1.
+    
+result_1 = compare("Scarface" , "Rocky") # -This is the results or calling the function. We are comparing movies 1 and 2
+print(f"The Longer movie is {result_1}") # -This prints the longer movie
+
+result_2 = compare("Dances with Wolves" , "Sleepy Hollow")
+print(f"The longer movie is {result_2}")
+
+result_3 = compare("Shutter Island" , "Raiders of the lost Arc")
+print(f"The longer movie is {result_3}")
+
+result_4 = compare("The Temple of Doom" , "The Phantom Menace")
+print(f"The longer movie is {result_4}")
+
+result_5 = compare("Cloud and a Chance of Meatballs" , "Space Jam")
+print(f"The longer movie is {result_5}")
+
+
+#Note, on lines 27 and 28, I get confused about creating the length variables and how using the dicitonary and the keys work.
+#** Basically, We are creating a length variable because we need to compare lengths of two different movies. We ARE NOW GRABBING THEM from the dictionary, thats why we use movies_dictionary.
+#Then we are using the dictionaries keys to get the value.
+#** Basically, when we type in movie_1 it plugs into the old parameter of movie_1 and since its a key, it has to retrive the value, thats how dictionaries work, thats why when we type in lets says sleepy hollow, we get a value from that. 
+#^ Because that movie was a key and now its outputting a value...
